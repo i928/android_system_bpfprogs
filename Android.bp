@@ -36,6 +36,10 @@ libbpf_prog {
         "android_bpf_defs",
     ],
     relative_install_path: "cputimeinstate",
+    // libbpf_prog builds with clang's default BPF ISA (v3: ALU32/JMP32/atomic
+    // fetch ops, kernel 5.1+). msm-4.14 rejects those ("BPF_STX uses reserved
+    // fields"); v1 matches the legacy bpf rule and loads on every kernel.
+    cflags: ["-mcpu=v1"],
 }
 
 libbpf_prog {
